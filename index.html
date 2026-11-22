@@ -212,6 +212,109 @@
   .zcopy{background:#fff;color:#0068FF;border:1.5px solid #0068FF}
   .zbox img{width:180px;margin:4px auto 0;border-radius:12px}
   .zbox small{font-size:12px;color:var(--muted)}
+
+  /* ===== Popup hướng dẫn kích hoạt SIM ===== */
+  .cta.sim-cta{background:linear-gradient(135deg,#FFF1F1 0%,#FFFFFF 70%);border-color:#FFD3D5}
+  .ic.sim{background:var(--red);color:#fff}
+  .new-tag{display:inline-block;vertical-align:2px;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.4px;background:var(--red);color:#fff;padding:2px 6px;border-radius:999px}
+  .simpop{position:fixed;inset:0;z-index:52;display:none;background:var(--bg);overflow:hidden}
+  .simpop.open{display:block}
+  .sim-intro{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;color:#fff;text-align:center;
+    background:radial-gradient(circle at 50% 35%,#0A3A80 0%,var(--navy) 62%);transition:opacity .55s ease,visibility .55s}
+  .sim-intro::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1.2px,transparent 1.2px);background-size:18px 18px}
+  .simpop.ready .sim-intro{opacity:0;visibility:hidden}
+  .sim-skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:3;font-family:inherit;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px;cursor:pointer}
+  .sim-stage{position:relative;width:min(340px,90vw)}
+  .sim-map{display:block;width:100%;transition:opacity .5s ease,transform .5s ease}
+  .simpop.arrived .sim-map{opacity:.12;transform:scale(.92)}
+  .sim-map .lbl{font-family:inherit;font-size:10px;font-weight:800;letter-spacing:1px;fill:#fff}
+  .sim-map .sub{font-size:8.5px;font-weight:600;letter-spacing:.3px;fill:#AFC0E3}
+  .sim-map .pulse{transform-box:fill-box;transform-origin:center;animation:simPulse 1.6s ease-out infinite}
+  @keyframes simPulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+  .sim-map .cloud{animation:simCloud 7s linear infinite}
+  .sim-map .cloud.c2{animation-duration:10s;animation-delay:-4s}
+  @keyframes simCloud{from{transform:translateX(-40px)}to{transform:translateX(360px)}}
+  .sim-map .kr-hit{transform-box:fill-box;transform-origin:center;opacity:0}
+  .simpop.arrived .sim-map .kr-hit{animation:simBurst .7s ease-out}
+  @keyframes simBurst{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+  .sim-logo{position:absolute;left:50%;top:50%;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    box-shadow:0 0 0 5px rgba(255,255,255,.12),0 0 0 6px var(--red),0 18px 40px rgba(0,0,0,.4);transform:scale(0) rotate(-25deg);opacity:0}
+  .sim-logo img{width:92px}
+  .simpop.arrived .sim-logo{animation:simPop .65s cubic-bezier(.2,1.5,.4,1) forwards}
+  @keyframes simPop{to{transform:none;opacity:1}}
+  .sim-cap{position:relative;min-height:62px;width:100%}
+  .sim-cap > div{transition:opacity .35s ease,transform .35s ease}
+  .sim-cap .a{font-size:15px;font-weight:800;letter-spacing:.3px}
+  .sim-cap .a span{color:var(--red-2)}
+  .sim-cap small{display:block;margin-top:4px;font-size:13px;color:#C9D6F2}
+  .sim-cap .b{position:absolute;inset:0;opacity:0;transform:translateY(10px)}
+  .simpop.arrived .sim-cap .a{opacity:0;transform:translateY(-10px)}
+  .simpop.arrived .sim-cap .b{opacity:1;transform:none}
+  .sim-cap .b b{display:block;font-size:20px;font-weight:900;letter-spacing:.5px}
+  .sim-cap .b b span{color:var(--red-2)}
+  .sim-bar{width:170px;height:5px;margin:10px auto 0;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+  .sim-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--red),var(--red-2))}
+  .simpop.arrived .sim-bar i{width:100%;transition:width 1s ease .15s}
+
+  .sim-body{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;transform:translateY(24px);transition:opacity .5s ease .1s,transform .5s ease .1s}
+  .simpop.ready .sim-body{opacity:1;transform:none}
+  .sim-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s .3s}
+  .simpop.ready .sim-close{opacity:1;pointer-events:auto}
+  .sim-wrap{max-width:480px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+  .sim-head{position:relative;overflow:hidden;margin:0 -16px;padding:calc(30px + env(safe-area-inset-top)) 22px 70px;background:var(--navy);color:#fff;text-align:center}
+  .sim-head::before,.sim-head::after{content:"";position:absolute;left:-20%;width:140%;height:22px;transform:rotate(-7deg)}
+  .sim-head::before{bottom:40px;background:var(--red);box-shadow:0 12px 0 0 #fff}
+  .sim-head::after{bottom:-8px;height:52px;background:var(--bg)}
+  .sim-head .k{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+  .sim-head h2{position:relative;margin-top:12px;font-size:25px;font-weight:900;line-height:1.15}
+  .sim-head h2 span{color:var(--red-2)}
+  .sim-head p{position:relative;margin-top:8px;font-size:13.5px;color:#C9D6F2}
+  .sim-head p b{color:#fff}
+  .sim-steps{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-34px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px 13px;box-shadow:0 6px 18px rgba(0,33,74,.07);min-width:0}
+  .step .n{font-size:22px;font-weight:900;color:var(--red);opacity:.9;line-height:1}
+  .step .si{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:11px;background:#EEF3FF;color:var(--blue);display:grid;place-items:center}
+  .step .si svg{width:19px;height:19px}
+  .step b{display:block;margin-top:10px;font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.25;text-transform:uppercase}
+  .step p{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .simpop.ready .sim-anim{animation:simUp .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 90ms + .25s)}
+  @keyframes simUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .step:nth-child(1) .si svg{animation:simWifi 1.8s ease-in-out infinite}
+  @keyframes simWifi{0%,100%{opacity:1}50%{opacity:.45}}
+  .step:nth-child(3) .si svg{animation:simFly 2.4s ease-in-out infinite}
+  @keyframes simFly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(2px,-2px) rotate(-8deg)}}
+  .step:nth-child(4) .si svg{animation:simSpin 3s linear infinite}
+  @keyframes simSpin{to{transform:rotate(360deg)}}
+  .sim-note{margin-top:12px;background:#FFF6F6;border:1.5px dashed #F5B5B8;border-radius:18px;padding:14px 16px}
+  .sim-note .t{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:var(--red);letter-spacing:.5px}
+  .sim-note .t svg{width:20px;height:20px}
+  .sim-note b{display:block;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--navy)}
+  .sim-note p{margin-top:4px;font-size:13px;color:var(--ink);line-height:1.5}
+  .sim-note .loop{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;color:var(--red);background:#fff;border:1px solid #FFD3D5;border-radius:999px;padding:4px 10px}
+  .sim-help{position:relative;overflow:hidden;margin-top:12px;background:var(--navy);color:#fff;border-radius:20px;padding:18px 16px 16px}
+  .sim-help::after{content:"";position:absolute;right:-36px;top:-36px;width:120px;height:120px;border-radius:50%;border:16px solid rgba(228,30,38,.45)}
+  .sim-help .q{position:relative;font-size:16px;font-weight:800;line-height:1.4;padding-right:40px}
+  .sim-help .q span{color:#FF8A8D}
+  .sim-help > small{position:relative;display:block;margin-top:4px;font-size:12.5px;color:#AFC0E3}
+  .sim-btns{position:relative;z-index:1;display:grid;gap:9px;margin-top:14px}
+  .sim-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:0;font-family:inherit;font-size:14.5px;font-weight:800;line-height:1.3;color:#fff;cursor:pointer;text-align:left}
+  .sim-btn .bi{flex:none;width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:11px;font-weight:900}
+  .sim-btn .bi svg{width:18px;height:18px}
+  .sim-btn span:last-child{flex:1}
+  .sim-btn small{display:block;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.82)}
+  .sim-btn.z{background:#0068FF}.sim-btn.z .bi{color:#0068FF}
+  .sim-btn.f{background:linear-gradient(135deg,var(--blue),#163FB8)}.sim-btn.f .bi{color:#1877F2}
+  .sim-btn.c{background:linear-gradient(135deg,var(--red),#B5121A)}.sim-btn.c .bi{color:var(--red)}
+  .sim-tips{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+  .sim-tips h3{padding:12px 0 4px;font-size:14px;font-weight:800;color:var(--navy)}
+  .sim-tips ul{list-style:none}
+  .sim-tips li{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.5}
+  .sim-tips li:last-child{border-bottom:0}
+  .sim-tips .ck{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+  .sim-tips .ck svg{width:11px;height:11px}
+  .sim-tips em{font-style:normal;font-weight:800;color:var(--red)}
+  .sim-back{display:block;width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.simpop *{animation:none!important;transition:none!important}}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;transition:.25s;z-index:60;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -262,6 +365,12 @@
     <a class="cta" id="zaloBtn" href="https://zalo.me/821049210207" target="_blank" rel="noopener">
       <span class="ic zalo">Zalo</span>
       <span class="txt"><b>Zalo Bé Xì Trum</b><small>(+82) 010-4921-0207 · bấm để nhắn Zalo</small></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cta sim-cta" id="simBtn" href="#kich-hoat-sim">
+      <span class="ic sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h7l4 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><rect x="9.5" y="10" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity=".25"/><path d="M13 10v7M9.5 13.5h7"/></svg></span>
+      <span class="txt"><b>Hướng dẫn kích hoạt SIM<span class="new-tag">MỚI</span></b><small>4 bước lên sóng ngay · bấm để xem</small></span>
       <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </a>
 
@@ -387,6 +496,89 @@
   <img alt="">
   <div class="cap"></div>
 </div>
+<div class="simpop" id="simpop" role="dialog" aria-modal="true" aria-label="Hướng dẫn kích hoạt SIM điện thoại">
+  <div class="sim-intro" aria-hidden="true">
+    <button class="sim-skip" type="button">Bỏ qua ›</button>
+    <div class="sim-stage">
+      <svg class="sim-map" viewBox="0 0 320 210">
+        <g fill="#fff" opacity=".1">
+          <g class="cloud"><ellipse cx="20" cy="44" rx="18" ry="7"/><ellipse cx="30" cy="38" rx="11" ry="8"/></g>
+          <g class="cloud c2"><ellipse cx="10" cy="120" rx="22" ry="7"/><ellipse cx="22" cy="113" rx="12" ry="8"/></g>
+        </g>
+        <path id="simRoute" d="M62 158 C 100 50, 200 22, 258 70" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+        <path id="simTrail" d="M62 158 C 100 50, 200 22, 258 70" fill="none" stroke="#FF3B3F" stroke-width="2.6" stroke-linecap="round"/>
+        <circle class="pulse" cx="62" cy="158" r="6" fill="#FF3B3F" opacity=".6"/>
+        <circle cx="62" cy="158" r="4.5" fill="#FF3B3F" stroke="#fff" stroke-width="2"/>
+        <g transform="translate(47 170)"><rect width="30" height="20" rx="3" fill="#DA251D"/><polygon transform="translate(15 10)" fill="#FFDD00" points="0,-6 1.4,-1.9 5.7,-1.9 2.3,0.7 3.5,4.9 0,2.4 -3.5,4.9 -2.3,0.7 -5.7,-1.9 -1.4,-1.9"/></g>
+        <text class="lbl" x="62" y="204" text-anchor="middle">VIỆT NAM</text>
+        <circle class="kr-hit" cx="258" cy="70" r="10" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle class="pulse" cx="258" cy="70" r="6" fill="#fff" opacity=".5"/>
+        <circle cx="258" cy="70" r="4.5" fill="#1E50E6" stroke="#fff" stroke-width="2"/>
+        <g transform="translate(243 82)"><rect width="30" height="20" rx="3" fill="#fff"/>
+          <circle cx="15" cy="10" r="5" fill="#0047A0"/><path d="M10 10a5 5 0 0 1 10 0a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 0-5 0z" fill="#CD2E3A"/>
+          <g stroke="#000" stroke-width="1.1"><path d="M3.5 4.5l3-2.2M4.3 5.7l3-2.2M5.1 6.9l3-2.2"/><path d="M22 2.6l3 2.2M21.2 3.8l3 2.2M20.4 5l3 2.2"/><path d="M3.5 15.5l3 2.2M4.3 14.3l3 2.2M5.1 13.1l3 2.2"/><path d="M22 17.4l3-2.2M21.2 16.2l3-2.2M20.4 15l3-2.2"/></g></g>
+        <text class="lbl" x="258" y="116" text-anchor="middle">HÀN QUỐC</text>
+        <g id="simPlane" transform="translate(62 158)"><path d="M12 0Q12-1.7 9-1.7L3-1.7-3-9.5h-2.6L-2-1.7h-5.2l-2.6-3.3h-1.5l1 5-1 5h1.5l2.6-3.3H-2L-5.6 9.5H-3L3 1.7h6Q12 1.7 12 0Z" fill="#fff" stroke="#00214A" stroke-width=".6"/></g>
+      </svg>
+      <div class="sim-logo"><img src="assets/logo.webp" alt=""></div>
+    </div>
+    <div class="sim-cap">
+      <div class="a">VIỆT NAM <span>✈</span> HÀN QUỐC<small>Sang Hàn lắp SIM là có sóng ngay!</small></div>
+      <div class="b"><b>XI TRUM <span>MOBILE</span></b><small>Đang mở hướng dẫn kích hoạt SIM…</small><div class="sim-bar"><i></i></div></div>
+    </div>
+  </div>
+
+  <button class="sim-close" type="button" aria-label="Đóng hướng dẫn">×</button>
+  <div class="sim-body">
+    <div class="sim-wrap">
+      <header class="sim-head">
+        <span class="k">📶 Xi Trum Mobile · Sim sinh viên</span>
+        <h2>Hướng dẫn <span>kích hoạt SIM</span> điện thoại</h2>
+        <p>Bé Xì Trum · <b>010 4921 0207</b></p>
+      </header>
+
+      <div class="sim-steps">
+        <div class="step sim-anim" style="--i:0"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/></svg></span>
+          <div class="n">#01</div><b>Kết nối máy với WiFi</b><p>Máy phải kết nối WiFi thì mới kích hoạt được SIM.</p></div>
+        <div class="step sim-anim" style="--i:1"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h7l4 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><rect x="9.5" y="10" width="7" height="7" rx="1.2"/></svg></span>
+          <div class="n">#02</div><b>Lắp SIM vào máy</b><p>Lắp SIM cho khớp. Kiểm tra SIM đã sạch và lắp đúng chưa.</p></div>
+        <div class="step sim-anim" style="--i:2"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+          <div class="n">#03</div><b>Bật tắt chế độ máy bay</b><p>Bật "chế độ máy bay" rồi tắt đi, đợi vài giây sẽ lên cột sóng.</p></div>
+        <div class="step sim-anim" style="--i:3"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div class="n">#04</div><b>Chờ SIM ổn định</b><p>Chờ 30 giây đến 1 phút cho SIM ổn định rồi dùng.</p></div>
+      </div>
+
+      <div class="sim-note sim-anim" style="--i:4">
+        <div class="t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>CHÚ Ý</div>
+        <b>Trường hợp chưa kết nối được</b>
+        <p>Nếu SIM vẫn chưa nhận và chưa được kích hoạt, bạn hãy lặp lại bước bật – tắt "chế độ máy bay" hoặc khởi động lại máy.</p>
+        <span class="loop">↻ Làm khoảng 1 → 3 lần</span>
+      </div>
+
+      <div class="sim-help sim-anim" style="--i:5">
+        <div class="q">Nếu cuối cùng vẫn chưa được, hãy <span>liên hệ</span> để bên mình hỗ trợ kiểm tra!</div>
+        <small>Hỗ trợ online 11:00 – 21:00</small>
+        <div class="sim-btns">
+          <button class="sim-btn z" type="button" data-sim-zalo><span class="bi">Zalo</span><span>Nhắn Zalo Bé Xì Trum<small>(+82) 010-4921-0207</small></span></button>
+          <a class="sim-btn f" href="https://www.facebook.com/profile.php?id=61592877740484" target="_blank" rel="noopener"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.3h2.6V22H14V11.3h2.6L17 8z"/></svg></span><span>Nhắn tin Fanpage<small>Xi Trum Mobile</small></span></a>
+          <a class="sim-btn c" href="tel:+821049210207"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span>Gọi hỗ trợ<small>010-4921-0207</small></span></a>
+        </div>
+      </div>
+
+      <div class="sim-tips sim-anim" style="--i:6">
+        <h3>Một số lưu ý khi sử dụng SIM</h3>
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span>Trong quá trình dùng SIM, có vấn đề gì cứ <em>inbox trực tiếp</em> để được hỗ trợ.</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span>SIM <em>gói 3 tháng trả trước</em> đã được đóng tiền tự động. Nếu có tin nhắn đóng tiền thì không cần quan tâm, vẫn dùng bình thường.</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span>Nếu làm SIM bằng <em>hộ chiếu hợp pháp</em>: trước khi hết hạn gói trả trước 3 tháng, phải cập nhật thông tin lên chứng minh thư để chuyển chính chủ.</span></li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span>Sau 3 tháng dùng trả trước, muốn <em>giữ số, đổi sang trả sau hoặc hạ gói cước</em> thì cần có tài khoản ngân hàng để đăng ký.</span></li>
+        </ul>
+      </div>
+
+      <button class="sim-back" type="button" data-sim-close>← Quay lại trang chính</button>
+    </div>
+  </div>
+</div>
 <div class="zsheet" id="zsheet" role="dialog" aria-modal="true" aria-label="Liên hệ Zalo">
   <div class="zbox">
     <button class="zx" type="button" aria-label="Đóng">×</button>
@@ -438,7 +630,63 @@
   zb.addEventListener('click',function(e){ e.preventDefault(); zs.classList.add('open'); });
   zs.addEventListener('click',function(e){ if(e.target===zs||e.target.classList.contains('zx')) zs.classList.remove('open'); });
   modal.addEventListener('click',function(e){ if(e.target!==mImg) modal.classList.remove('open'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ modal.classList.remove('open'); zs.classList.remove('open'); } });
+  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(zs.classList.contains('open')||modal.classList.contains('open')){ modal.classList.remove('open'); zs.classList.remove('open'); } else if(window.XT_simClose) window.XT_simClose(); });
+
+  // ===== Popup hướng dẫn kích hoạt SIM =====
+  (function(){
+    var sp=document.getElementById('simpop'); if(!sp) return;
+    var body=sp.querySelector('.sim-body'), route=document.getElementById('simRoute'),
+        trail=document.getElementById('simTrail'), plane=document.getElementById('simPlane'),
+        HASH='#kich-hoat-sim', pushed=false, run=0, t1, t2, len=0;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function ready(){ clearTimeout(t1); clearTimeout(t2); run++; sp.classList.add('arrived','ready'); }
+    function place(k){
+      var p=route.getPointAtLength(len*k), q=route.getPointAtLength(Math.min(len,len*k+1));
+      if(k>=1){ var r=route.getPointAtLength(len-1); q=p; p=r; }
+      var a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI, c=route.getPointAtLength(len*k);
+      plane.setAttribute('transform','translate('+c.x.toFixed(1)+' '+c.y.toFixed(1)+') rotate('+a.toFixed(1)+') scale('+(1+.35*Math.sin(Math.PI*k)).toFixed(2)+')');
+      trail.style.strokeDashoffset=(len*(1-k)).toFixed(1);
+    }
+    function intro(){
+      sp.classList.remove('arrived','ready');
+      len=route.getTotalLength();
+      trail.style.strokeDasharray=len;
+      if(reduce){ ready(); return; }
+      var id=++run, D=1900, t0=null;
+      place(0);
+      function f(ts){
+        if(id!==run) return;
+        if(t0===null) t0=ts;
+        var x=Math.min(1,(ts-t0)/D), k=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+        place(k);
+        if(x<1) requestAnimationFrame(f);
+        else { sp.classList.add('arrived'); t2=setTimeout(ready,1350); }
+      }
+      t1=setTimeout(function(){ requestAnimationFrame(f); },350);
+    }
+    function open(fromHash){
+      if(sp.classList.contains('open')) return;
+      sp.classList.add('open'); document.documentElement.style.overflow='hidden'; body.scrollTop=0;
+      if(!fromHash){ history.pushState(null,'',HASH); pushed=true; } else pushed=false;
+      intro();
+    }
+    function hide(){ run++; clearTimeout(t1); clearTimeout(t2); sp.classList.remove('open','arrived','ready'); document.documentElement.style.overflow=''; }
+    function close(){
+      if(!sp.classList.contains('open')) return;
+      hide();
+      if(location.hash===HASH){ if(pushed) history.back(); else history.replaceState(null,'',location.pathname+location.search); }
+      pushed=false;
+    }
+    window.XT_simClose=close;
+    document.getElementById('simBtn').addEventListener('click',function(e){ e.preventDefault(); open(false); });
+    sp.querySelector('.sim-skip').addEventListener('click',ready);
+    sp.querySelector('.sim-close').addEventListener('click',close);
+    sp.querySelector('[data-sim-close]').addEventListener('click',close);
+    sp.querySelector('[data-sim-zalo]').addEventListener('click',function(){ document.getElementById('zsheet').classList.add('open'); });
+    window.addEventListener('popstate',function(){ if(location.hash!==HASH && sp.classList.contains('open')){ pushed=false; hide(); } });
+    if(location.hash===HASH) open(true);
+  })();
+
 
   // Xem thêm ảnh
   document.getElementById('showMore').addEventListener('click',function(){ document.querySelector('.gallery').classList.add('all'); });
