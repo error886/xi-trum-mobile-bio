@@ -183,6 +183,8 @@
   .gallery button:first-child{grid-column:span 2}
   .gallery button:first-child img{aspect-ratio:16/10}
   @media (hover:hover){.gallery button:hover img{transform:scale(1.04)}}
+  .gallery button.wide{grid-column:span 2}
+  .gallery button.wide img{aspect-ratio:2/1}
   .gallery:not(.all) .more-item{display:none}
   .gallery.all button:last-child{grid-column:span 2}
   .gallery.all button:last-child img{aspect-ratio:16/10}
@@ -458,6 +460,10 @@
     <h2 class="h2">Khoảnh khắc tại quán</h2>
     <div class="gallery">
       <button data-zoom="assets/team.webp"><img src="assets/team.webp" alt="Đội ngũ Xi Trum Mobile" loading="lazy"></button>
+      <button data-zoom="assets/g21.webp"><img src="assets/g21.webp" alt="Khách hàng nhận iPhone mới" loading="lazy"></button>
+      <button data-zoom="assets/g22.webp"><img src="assets/g22.webp" alt="Khách hàng nhận iPad và iPhone mới" loading="lazy"></button>
+      <button class="wide" data-zoom="assets/g24.webp"><img src="assets/g24.webp" alt="Khách ngồi chờ làm SIM tại quán" loading="lazy"></button>
+      <button data-zoom="assets/g20.webp"><img src="assets/g20.webp" alt="Khách hàng được tư vấn tại quầy" loading="lazy"></button>
       <button data-zoom="assets/storefront.webp"><img src="assets/storefront.webp" alt="Mặt tiền cửa hàng" loading="lazy"></button>
       <button data-zoom="assets/g1.webp"><img src="assets/g1.webp" alt="Khách hàng tại quán" loading="lazy"></button>
       <button data-zoom="assets/g3.webp"><img src="assets/g3.webp" alt="Khách hàng nhận máy" loading="lazy"></button>
@@ -465,9 +471,9 @@
       <button data-zoom="assets/g4.webp"><img src="assets/g4.webp" alt="Hàng mới về" loading="lazy"></button>
       <button data-zoom="assets/g6.webp"><img src="assets/g6.webp" alt="Hội thao 2026" loading="lazy"></button>
       <button data-zoom="assets/g7.webp"><img src="assets/g7.webp" alt="Khách hàng tại quán" loading="lazy"></button>
-      <button data-zoom="assets/g8.webp"><img src="assets/g8.webp" alt="Khách hàng tại quán" loading="lazy"></button>
-      <button data-zoom="assets/g9.webp"><img src="assets/g9.webp" alt="Khách hàng nhận máy" loading="lazy"></button>
-      <button data-zoom="assets/g10.webp"><img src="assets/g10.webp" alt="Khách hàng tại quán" loading="lazy"></button>
+      <button class="more-item" data-zoom="assets/g8.webp"><img src="assets/g8.webp" alt="Khách hàng tại quán" loading="lazy"></button>
+      <button class="more-item" data-zoom="assets/g9.webp"><img src="assets/g9.webp" alt="Khách hàng nhận máy" loading="lazy"></button>
+      <button class="more-item" data-zoom="assets/g10.webp"><img src="assets/g10.webp" alt="Khách hàng tại quán" loading="lazy"></button>
       <button class="more-item" data-zoom="assets/g11.webp"><img src="assets/g11.webp" alt="Khách đến quán" loading="lazy"></button>
       <button class="more-item" data-zoom="assets/g12.webp"><img src="assets/g12.webp" alt="Khách hàng tại quán" loading="lazy"></button>
       <button class="more-item" data-zoom="assets/g13.webp"><img src="assets/g13.webp" alt="Khách hàng tại quán" loading="lazy"></button>
@@ -477,8 +483,9 @@
       <button class="more-item" data-zoom="assets/g17.webp"><img src="assets/g17.webp" alt="Khách hàng trước cửa hàng" loading="lazy"></button>
       <button class="more-item" data-zoom="assets/g18.webp"><img src="assets/g18.webp" alt="Khách hàng nhận máy" loading="lazy"></button>
       <button class="more-item" data-zoom="assets/g19.webp"><img src="assets/g19.webp" alt="Khách hàng tại quán" loading="lazy"></button>
+      <button class="more-item wide" data-zoom="assets/g23.webp"><img src="assets/g23.webp" alt="Khách hàng làm SIM tại quầy" loading="lazy"></button>
     </div>
-    <button class="show-more" id="showMore" type="button">Xem thêm 9 ảnh</button>
+    <button class="show-more" id="showMore" type="button">Xem thêm 13 ảnh</button>
   </section>
 
   <footer>
