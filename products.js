@@ -15,7 +15,9 @@ window.XT_PRODUCTS = [
   { cat:"iphone", img:"assets/sp/ip17pm.webp", name:"iPhone 17 Pro Max 256GB – Trắng", spec:"Siêu lướt · Pin 100% · Sạc 136 lần", note:"Kích hoạt 06/2026, ngoại hình đẹp keng", price:"", tag:"Siêu lướt", color:"#EDEDEA", featured:true },
   { cat:"iphone", img:"assets/sp/ip16pro.webp", name:"iPhone 16 Pro 128GB – Black Titanium", spec:"Zin đẹp · Pin cao", note:"Máy tuyển chọn, không vết xước", price:"", tag:"Like new", color:"#3A3A3C" },
   { cat:"iphone", img:"assets/sp/ip1615.webp", name:"iPhone 16 Pro / 15 Pro", spec:"Máy đẹp · Pin cao · Giá tốt", note:"Thu cũ lên đời giá cao", price:"", tag:"Giá tốt", color:"#8C8A84" },
-  { cat:"iphone", img:"assets/sp/ip15plus.webp", name:"iPhone 15 Plus 128GB – Hồng", spec:"Zin keng · Màn hình lớn", note:"Pin tốt, dùng thoải mái cả ngày", price:"", tag:"Like new", color:"#F2C9D4" },
+  { cat:"iphone", img:"assets/sp/ip15mint.webp", name:"iPhone 15 128GB – Xanh Mint", spec:"Pin cao · Gọn nhẹ", note:"Màu xanh trẻ trung, hỗ trợ thu cũ lên đời", price:"", tag:"Mới về", color:"#CFE3D2", featured:true },
+  { cat:"iphone", img:"assets/sp/ip15plus.webp", name:"iPhone 15 Plus 128GB – Hồng", spec:"Màn 6.7\" · Chip A16 · Camera 48MP", note:"Chỉ còn 2 máy tại quán, inbox nhận giá từng máy", price:"", tag:"Còn 2 máy", color:"#F2C9D4" },
+  { cat:"iphone", img:"assets/sp/ip13pro.webp", name:"iPhone 13 Pro 128GB – Xanh Sierra", spec:"Thiết kế Pro nhỏ gọn · Camera đẹp", note:"Hiệu năng ổn định, hỗ trợ thu cũ lên đời", price:"", tag:"Mới về", color:"#A7C1D9", featured:true },
 
   { cat:"ipad", img:"assets/sp/ipadgen11.webp", name:"iPad Gen 11 – New box", spec:"Hơn 50 máy sẵn tại quán", note:"Tặng ốp + cường lực + sạc dự phòng/tai nghe + voucher 30k₩", price:"619.000₩", tag:"Sale", color:"#F4C542", featured:true },
   { cat:"ipad", img:"assets/sp/ipadair.webp", name:"iPad Air M4", spec:"Siêu lướt · Pin 100%", note:"Chip M4 mạnh, mỏng nhẹ, màn đẹp", price:"", tag:"Siêu lướt", color:"#AFC6E9" },
