@@ -2,3 +2,6 @@
 *.JPG
 .git
 .claude
+.env
+data
+screenshots

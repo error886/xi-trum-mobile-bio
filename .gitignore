@@ -5,3 +5,6 @@
 .claude/
 Thumbs.db
 .DS_Store
+# Dữ liệu chạy thử & mật khẩu cục bộ
+/data/
+.env
