@@ -124,7 +124,17 @@ function vqCta() {
     '<span class="txt"><b>Vòng quay may mắn</b><small>Quay là có quà · bấm để chơi</small></span>' +
     '<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>';
 }
+// Nút Facebook Bé Xì Trum, chỉ hiện khi đã nhập link trong Cài đặt
+function fbBeCta() {
+  const url = (site.settings || {}).fb_be;
+  if (!url) return '';
+  return '<a class="cta" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+    '<span class="ic fbbe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></span>' +
+    '<span class="txt"><b>Facebook Bé Xì Trum</b><small>Bấm để nhắn tin Facebook</small></span>' +
+    '<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>';
+}
 const RAW = {
+  fb_be_cta: fbBeCta,
   promos_html: promosHtml,
   vq_cta: vqCta,
   vq_json: () => JSON.stringify(VQ.publicView(vq)).replace(/</g, '\\u003c'),
@@ -213,12 +223,13 @@ function cleanProduct(p) {
     featured: !!p.featured,
   };
 }
-const SETTING_KEYS = ['shop_name', 'hotline', 'zalo', 'fanpage', 'tiktok', 'addr1_name', 'addr1', 'addr2_name', 'addr2', 'open', 'close', 'online_from', 'online_to'];
+const SETTING_KEYS = ['shop_name', 'hotline', 'zalo', 'fanpage', 'fb_be', 'tiktok', 'addr1_name', 'addr1', 'addr2_name', 'addr2', 'open', 'close', 'online_from', 'online_to'];
 function cleanSettings(s) {
   const out = Object.assign({}, site.settings);
   for (const k of SETTING_KEYS) if (k in s) out[k] = str(s[k], 300);
   for (const k of ['open', 'close', 'online_from', 'online_to']) if (out[k] && !hhmm(out[k])) throw Object.assign(new Error('Giờ phải có dạng 11:00'), { code: 400 });
   if (out.fanpage && !/^https:\/\//.test(out.fanpage)) throw Object.assign(new Error('Link Fanpage phải bắt đầu bằng https://'), { code: 400 });
+  if (out.fb_be && !/^https:\/\/([\w-]+\.)*(facebook\.com|fb\.com|m\.me)\/\S+$/i.test(out.fb_be)) throw Object.assign(new Error('Link Facebook Bé Xì Trum phải có dạng https://www.facebook.com/...'), { code: 400 });
   if (Array.isArray(s.promos)) out.promos = s.promos.map(x => str(x, 200)).filter(Boolean).slice(0, 20);
   return out;
 }

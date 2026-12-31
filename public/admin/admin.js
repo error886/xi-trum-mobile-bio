@@ -329,7 +329,7 @@
     el.innerHTML = '<h2>Cài đặt thông tin quán</h2><form>' +
       '<div class="xa-card"><b style="color:#00214A;display:block;margin-bottom:10px">Liên hệ</b>' +
         fld('hotline', 'Hotline (gọi / nhắn tin)', '010-9730-1903') + fld('zalo', 'Số Zalo', '010-4921-0207') +
-        fld('fanpage', 'Link Fanpage', 'https://www.facebook.com/...') + fld('tiktok', 'TikTok (tên tài khoản, không có @)', 'xitrummobile') + '</div>' +
+        fld('fanpage', 'Link Fanpage', 'https://www.facebook.com/...') + fld('fb_be', 'Link Facebook Bé Xì Trum (bỏ trống = ẩn nút)', 'https://www.facebook.com/...') + fld('tiktok', 'TikTok (tên tài khoản, không có @)', 'xitrummobile') + '</div>' +
       '<div class="xa-card"><b style="color:#00214A;display:block;margin-bottom:10px">Địa chỉ</b>' +
         fld('addr1_name', 'Tên cơ sở 1', '궁동점 · Xi Trum Mobile') + fld('addr1', 'Địa chỉ cơ sở 1 (tiếng Hàn)', '대전광역시 유성구 궁동 402-4') +
         fld('addr2_name', 'Tên cơ sở 2', '도마점 · Lộc Boong Store') + fld('addr2', 'Địa chỉ cơ sở 2 (tiếng Hàn)', '대전광역시 서구 도마동 25-2') +
@@ -344,7 +344,7 @@
     var f = el.querySelector('form');
     f.onsubmit = function (e) {
       e.preventDefault();
-      var out = {}; ['hotline', 'zalo', 'fanpage', 'tiktok', 'addr1_name', 'addr1', 'addr2_name', 'addr2', 'open', 'close', 'online_from', 'online_to'].forEach(function (k) { out[k] = f[k].value.trim(); });
+      var out = {}; ['hotline', 'zalo', 'fanpage', 'fb_be', 'tiktok', 'addr1_name', 'addr1', 'addr2_name', 'addr2', 'open', 'close', 'online_from', 'online_to'].forEach(function (k) { out[k] = f[k].value.trim(); });
       out.promos = f.promos.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
       var b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Đang lưu…';
       api('PUT', '/api/admin/settings', { rev: S.site.rev, settings: out }).then(function (d) { S.site = d; toast('Đã lưu. Trang chính đã cập nhật.'); shell(); })
