@@ -259,7 +259,7 @@
     api('GET', '/api/admin/vong-quay').then(function (d) { spinView(el, d); }).catch(function (e) { el.innerHTML = '<div class="xa-err">' + esc(e.message) + '</div>'; });
   }
   function spinView(el, d) {
-    var prize = {}; d.prizes.forEach(function (p) { prize[p.id] = p; });
+    var prize = {}; d.old.concat(d.prizes).forEach(function (p) { prize[p.id] = p; });
     var gq = '';
     el.innerHTML = '<h2>Vòng quay may mắn</h2><form novalidate><div class="xa-tg">Mở vòng quay cho khách<label class="xa-sw"><input type="checkbox" name="on"' + (d.on ? ' checked' : '') + '><i></i></label></div>' +
       '<div class="xa-card"><table class="xa-tbl xa-odds"><tr><th>Giải</th><th>Tỉ lệ (%)</th><th>Số lượng</th></tr>' + d.prizes.map(function (p) {
@@ -298,7 +298,7 @@
       var all = d.log.filter(function (l) { return !k || (l.code + ' ' + l.name).toLowerCase().indexOf(k) >= 0 || (kd.length > 2 && l.phone.replace(/\D/g, '').indexOf(kd) >= 0); }).reverse();
       list.innerHTML = all.length ? all.slice(0, 100).map(function (l) {
         return '<div class="xa-g' + (l.done ? ' done' : '') + '" data-code="' + esc(l.code) + '"><b>' + (l.p === 'kk' ? '' : '<span class="xa-star">★</span> ') + esc(l.code) + ' · ' + esc(prize[l.p] ? prize[l.p].short : l.p) + '</b>' +
-          '<small>' + esc(l.name) + ' · ' + esc(l.dob) + '</small><small><a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a> · ' + esc(l.sim) + ' · ' + when(l.at) + '</small>' +
+          '<small>' + esc(l.name) + ' · ' + esc(l.dob) + '</small><small><a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a> · ' + esc(l.sim) + ' · ' + when(l.at) + '</small>' + (l.exp ? '<small>Hạn dùng đến hết ' + esc(l.exp) + '</small>' : '') +
           '<div class="r"><label><input type="checkbox"' + (l.done ? ' checked' : '') + '>Đã trao quà</label><button type="button">Xoá</button></div></div>';
       }).join('') + (all.length > 100 ? '<p class="xa-hint">Đang hiện 100 lượt mới nhất. Dùng ô tìm hoặc tải CSV để xem hết.</p>' : '') : '<div class="xa-empty">' + (d.log.length ? 'Không tìm thấy khách nào.' : 'Chưa có lượt quay nào.') + '</div>';
       [].forEach.call(list.querySelectorAll('.xa-g'), function (it) {

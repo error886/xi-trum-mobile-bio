@@ -51,8 +51,8 @@ if (!site) { site = readJSON(path.join(__dirname, 'seed', 'site.json'), { rev: 1
 
 // ---- Vòng quay may mắn ----
 let vq = VQ.fresh();
-if (fs.existsSync(VQ_FILE)) vq = JSON.parse(fs.readFileSync(VQ_FILE, 'utf8')); // file hỏng thì dừng hẳn, không ghi đè mất danh sách khách
-const vqAdmin = () => ({ rev: vq.rev, on: vq.on, prizes: VQ.status(vq), log: vq.log });
+if (fs.existsSync(VQ_FILE)) vq = VQ.upgrade(JSON.parse(fs.readFileSync(VQ_FILE, 'utf8'))); // file hỏng thì dừng hẳn, không ghi đè mất danh sách khách
+const vqAdmin = () => ({ rev: vq.rev, on: vq.on, prizes: VQ.status(vq), old: VQ.OLD, log: vq.log });
 // Ghi file xong mới đổi dữ liệu đang chạy, để lỗi ổ đĩa không làm lệch số quà
 function vqSave(next) { writeJSON(VQ_FILE, next); vq = next; }
 const VQ_MAX = 40, vqHits = new Map(); // tối đa 40 lần gửi mỗi giờ từ một mạng (khách ở quán dùng chung WiFi)
@@ -268,7 +268,7 @@ async function handle(req, res) {
       const next = Object.assign({}, vq, { log: vq.log.slice() });
       const { rec, again } = VQ.draw(next, VQ.cleanGuest(b || {}, kstDay()));
       if (!again) vqSave(next);
-      return json(req, res, 200, { prize: rec.p, code: rec.code, name: rec.name, phone: rec.phone, again, view: VQ.publicView(vq) });
+      return json(req, res, 200, { prize: rec.p, won: VQ.prizeOf(rec.p), exp: rec.exp, code: rec.code, name: rec.name, phone: rec.phone, again, view: VQ.publicView(vq) });
     } catch (e) { if (!(e.code >= 400)) throw e; return json(req, res, e.code, { error: e.message, field: e.field }); }
   }
   if (p === '/api/login' && req.method === 'POST') {
