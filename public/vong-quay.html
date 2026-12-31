@@ -55,7 +55,7 @@ h1{font-weight:900;font-size:clamp(38px,6vw,76px);line-height:1.08;letter-spacin
 .wheel .pin{width:13%;left:43.5%;top:-7.5%;transform-origin:50% 35%;z-index:3}
 .hub{width:25%;height:25%;left:37.5%;top:37.5%;border-radius:50%;background:#fff;border:clamp(4px,.7vw,7px) solid var(--red);box-shadow:0 0 0 clamp(3px,.5vw,5px) #fff,0 10px 26px rgba(0,21,51,.45);display:grid;place-items:center;padding:0;z-index:2;transition:transform .15s}
 .hub:active{transform:scale(.95)}
-.hub img{width:84%;display:block}.hub b{font-weight:900;color:var(--navy);font-size:clamp(20px,3vw,36px)}
+.hub img{width:76%;display:block}.hub b{font-weight:900;color:var(--navy);font-size:clamp(20px,3vw,36px)}
 
 /* ---------- giải thưởng ---------- */
 .prizes{padding-block:12px 64px}
@@ -267,7 +267,7 @@ const N=SLICES.length,A=360/N,pt=(r,d)=>{const a=(d-90)*Math.PI/180;return (500+
 $('disc').innerHTML=SLICES.map((id,i)=>{const p=V.prizes.find(x=>x.id===id),[f,t]=LOOK[id];
  return `<path d="M500 500L${pt(500,i*A-A/2)}A500 500 0 0 1 ${pt(500,i*A+A/2)}z" fill="${f}" stroke="#00214A" stroke-width="5"/><g transform="rotate(${i*A} 500 500)" text-anchor="middle" fill="${t}"><text x="500" y="68" font-size="33" font-weight="700">${id==='kk'?'Khuyến khích':p.lv}</text><text x="500" y="116" font-size="${p.short.length>12?39:46}" font-weight="900">${p.short}</text>${id==='noicom'?`<circle cx="500" cy="214" r="84" fill="#fff"/><use href="#${id}" x="434" y="146" width="132" height="132"/>`:`<use href="#${id}" x="421" y="130" width="158" height="158"/>`}</g>`}).join('')+'<circle cx="500" cy="500" r="497" fill="none" stroke="#00214A" stroke-opacity=".28" stroke-width="16"/>';
 $('rim').innerHTML='<circle cx="500" cy="522" r="500" fill="#001533" opacity=".45"/><circle cx="500" cy="500" r="500" fill="#fff"/><circle cx="500" cy="500" r="488" fill="#E41E26"/><path d="M155 845A488 488 0 0 0 845 155L805 195A432 432 0 0 1 195 805z" fill="#B5141B"/><circle cx="500" cy="500" r="436" fill="#fff"/>'+Array.from({length:24},(_,i)=>{const [x,y]=pt(462,i*15+7.5).split(' ');return `<circle class="b${i%2?' o':''}" cx="${x}" cy="${y}" r="10" fill="#fff"/>`}).join('');
-const im=new Image;im.alt='';im.onerror=()=>{$('hub').innerHTML='<b>XT</b>'};im.src='/assets/logo.webp';$('hub').append(im);
+const im=new Image;im.alt='';im.onerror=()=>{$('hub').innerHTML='<b>XT</b>'};im.src='/assets/vq/logo.webp';$('hub').append(im);
 
 {const v=V.prizes.find(p=>p.exp);if(v){$('rx').hidden=false;$('rx').textContent=`${v.name}: hạn dùng đến hết ngày ${v.exp}.`}}
 
