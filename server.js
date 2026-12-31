@@ -62,6 +62,9 @@ function vqLimited(ip) {
   return ++h.n > VQ_MAX;
 }
 
+// Dữ liệu lưu trước khi có mục này thì lấy link mặc định; đã lưu trống nghĩa là quán muốn ẩn nút
+if (site.settings && site.settings.fb_be === undefined) site.settings.fb_be = readJSON(path.join(__dirname, 'seed', 'site.json'), { settings: {} }).settings.fb_be || '';
+
 let SECRET;
 const secretFile = path.join(DATA, '.secret');
 try { SECRET = fs.readFileSync(secretFile, 'utf8').trim(); } catch (e) {}
