@@ -115,6 +115,9 @@
   .cta.tt{background:linear-gradient(135deg,#0B0B12 0%,var(--navy) 100%);box-shadow:0 12px 28px rgba(0,33,74,.35)}
   .cta.tt .ic{background:#fff}
   .cta.tt::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;border-radius:0 18px 18px 0;background:linear-gradient(#25F4EE,var(--red-2))}
+  .cta.vq{background:linear-gradient(135deg,var(--red) 0%,#B5121A 100%);box-shadow:0 12px 28px rgba(228,30,38,.35)}
+  .cta.vq .ic{background:#fff;color:var(--red)}
+  .cta.vq .badge{background:#fff;color:var(--red);box-shadow:0 4px 10px rgba(0,33,74,.25)}
   .badge{
     position:absolute;top:-9px;right:14px;
     font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
@@ -343,6 +346,7 @@
 
   <!-- ===== Nút CTA ===== -->
   <nav class="cta-list" aria-label="Liên kết">
+    {{vq_cta}}
     <!-- FANPAGE -->
     <a class="cta primary fb" href="{{fanpage}}" target="_blank" rel="noopener">
       <span class="badge">Nhận tư vấn ngay</span>

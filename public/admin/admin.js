@@ -52,6 +52,10 @@
     ".xa-lb h3{text-align:center;font-size:19px;font-weight:900;color:#00214A;margin:0}.xa-lb p{text-align:center;font-size:13px;color:#5A6A85;margin:2px 0 16px}" +
     ".xa-err{background:#FFF1F1;color:#C0151C;border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;margin-bottom:11px}" +
     ".xa-toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#00214A;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}" +
+    ".xa .xa-odds td{padding:6px 4px}.xa .xa-odds input{width:78px;padding:9px 8px;text-align:right}.xa .xa-odds small{display:block;font-size:12px;color:#5A6A85;font-weight:500}.xa-odds b{color:#00214A}" +
+    ".xa-sum{display:flex;justify-content:space-between;font-weight:800;color:#16A34A;padding:10px 4px 12px}.xa-sum.bad{color:#C0151C}" +
+    ".xa-g{background:#fff;border:1px solid #E2E8F3;border-radius:14px;padding:11px 12px;margin-bottom:8px}.xa-g.done{opacity:.62}.xa-g b{font-size:15px;color:#00214A;overflow-wrap:anywhere}.xa-g small{display:block;font-size:13px;color:#5A6A85;margin-top:2px}" +
+    ".xa-g .r{display:flex;align-items:center;gap:10px;margin-top:8px}.xa-g label{flex:1;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;min-height:40px;cursor:pointer}.xa-g input{width:22px;height:22px;accent-color:#16A34A}.xa-g button{border:0;background:none;color:#C0151C;font-weight:700;font-size:13.5px;padding:10px 6px;cursor:pointer}" +
     ".xa-empty{text-align:center;color:#5A6A85;padding:30px 10px}";
 
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -84,19 +88,20 @@
   var ICON = {
     dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
     prod: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>',
+    spin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/></svg>',
     set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
   };
   function shell() {
     root.innerHTML = '<div class="xa-top"><img src="/assets/logo.webp" alt=""><b>Quản trị Xi Trum Mobile<small>Đăng nhập: ' + esc(S.user || 'admin') + '</small></b>' +
       '<button class="xa-ib" data-a="view">Xem trang</button><button class="xa-ib" data-a="out">Thoát</button></div>' +
       '<div class="xa-main"><div class="xa-in" id="xaBody"></div></div>' +
-      '<nav class="xa-nav">' + [['dash', 'Tổng quan'], ['prod', 'Sản phẩm'], ['set', 'Cài đặt']].map(function (t) {
+      '<nav class="xa-nav">' + [['dash', 'Tổng quan'], ['prod', 'Sản phẩm'], ['spin', 'Vòng quay'], ['set', 'Cài đặt']].map(function (t) {
         return '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + ICON[t[0]] + t[1] + '</button>'; }).join('') + '</nav>';
     root.querySelector('[data-a=view]').onclick = function () { close(); };
     root.querySelector('[data-a=out]').onclick = function () { logout(); };
     [].forEach.call(root.querySelectorAll('[data-tab]'), function (b) { b.onclick = function () { S.tab = b.dataset.tab; shell(); }; });
     var body = root.querySelector('#xaBody');
-    if (S.tab === 'dash') dash(body); else if (S.tab === 'prod') prods(body); else settings(body);
+    if (S.tab === 'dash') dash(body); else if (S.tab === 'prod') prods(body); else if (S.tab === 'spin') spin(body); else settings(body);
   }
 
   // ---------- Đăng nhập ----------
@@ -245,6 +250,76 @@
       im.onerror = function () { URL.revokeObjectURL(url); bad(new Error('Không đọc được ảnh này. Thử ảnh JPG hoặc PNG.')); };
       im.src = url;
     });
+  }
+
+  // ---------- Vòng quay may mắn ----------
+  function when(t) { var d = new Date(t), z = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '/' + z(d.getMonth() + 1) + '/' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+  function spin(el) {
+    el.innerHTML = '<h2>Vòng quay may mắn</h2><div class="xa-empty">Đang tải…</div>';
+    api('GET', '/api/admin/vong-quay').then(function (d) { spinView(el, d); }).catch(function (e) { el.innerHTML = '<div class="xa-err">' + esc(e.message) + '</div>'; });
+  }
+  function spinView(el, d) {
+    var prize = {}; d.prizes.forEach(function (p) { prize[p.id] = p; });
+    var gq = '';
+    el.innerHTML = '<h2>Vòng quay may mắn</h2><form novalidate><div class="xa-tg">Mở vòng quay cho khách<label class="xa-sw"><input type="checkbox" name="on"' + (d.on ? ' checked' : '') + '><i></i></label></div>' +
+      '<div class="xa-card"><table class="xa-tbl xa-odds"><tr><th>Giải</th><th>Tỉ lệ (%)</th><th>Số lượng</th></tr>' + d.prizes.map(function (p) {
+        return '<tr><td><b>' + esc(p.lv) + '</b><small>' + esc(p.short) + '</small><small>Đã trúng ' + p.won + (p.left === null ? '' : ' · còn ' + p.left) + '</small></td>' +
+          '<td><input type="text" inputmode="decimal" name="w_' + p.id + '" value="' + String(p.weight).replace('.', ',') + '" aria-label="Tỉ lệ ' + esc(p.lv) + '"></td>' +
+          '<td><input type="text" inputmode="numeric" name="s_' + p.id + '" value="' + (p.stock === null ? '' : p.stock) + '" placeholder="∞" aria-label="Số lượng ' + esc(p.lv) + '"></td></tr>'; }).join('') + '</table>' +
+      '<div class="xa-sum" id="xaSum"></div>' +
+      '<p class="xa-hint">Số lượng là tổng số phần của cả chương trình, tính cả phần đã trúng. Bỏ trống = không giới hạn. Giải nào hết quà thì tỉ lệ của nó được chia cho các giải còn lại.</p>' +
+      '<button class="xa-btn" type="submit">Lưu vòng quay</button><a class="xa-btn sec" href="/vong-quay" target="_blank" rel="noopener" style="margin-top:8px;text-align:center;text-decoration:none">Xem trang vòng quay</a></div></form>' +
+      '<h2 id="xaGc"></h2><div class="xa-tools"><input type="search" placeholder="Tìm mã, tên, số điện thoại…"><button class="xa-add" type="button">Tải CSV</button></div><div id="xaGl"></div>' +
+      '<button class="xa-btn del" type="button" data-a="wipe" style="margin-top:12px">Xoá toàn bộ lượt quay</button>';
+    var f = el.querySelector('form'), sumEl = el.querySelector('#xaSum'), list = el.querySelector('#xaGl');
+    var num = function (v) { v = v.trim().replace(',', '.'); return /^\d+(\.\d+)?$/.test(v) ? +v : NaN; };
+    function total() {
+      var s = d.prizes.reduce(function (a, p) { return a + num(f['w_' + p.id].value); }, 0), ok = Math.abs(s - 100) < 0.001;
+      sumEl.className = 'xa-sum' + (ok ? '' : ' bad');
+      sumEl.innerHTML = '<span>Tổng tỉ lệ' + (ok ? '' : ' (phải bằng 100%)') + '</span><span>' + (isNaN(s) ? 'Có ô chưa đúng' : String(+s.toFixed(3)).replace('.', ',') + '%') + '</span>';
+    }
+    f.oninput = total; total();
+    f.onsubmit = function (e) {
+      e.preventDefault(); var err = '';
+      var prizes = d.prizes.map(function (p) {
+        var w = num(f['w_' + p.id].value), sv = f['s_' + p.id].value.trim(), st = sv === '' ? null : /^\d+$/.test(sv) ? +sv : NaN;
+        if (isNaN(w)) err = err || 'Tỉ lệ ' + p.lv.toLowerCase() + ' chưa đúng'; if (st !== null && isNaN(st)) err = err || 'Số lượng ' + p.lv.toLowerCase() + ' chưa đúng';
+        return { id: p.id, weight: w, stock: st };
+      });
+      if (err) { toast(err); return; }
+      var b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Đang lưu…';
+      api('PUT', '/api/admin/vong-quay', { rev: d.rev, on: f.on.checked, prizes: prizes }).then(function (n) { toast(n.on ? 'Đã lưu. Vòng quay đang mở.' : 'Đã lưu. Vòng quay đang tắt.'); spinView(el, n); })
+        .catch(function (err2) { toast(err2.message); b.disabled = false; b.textContent = 'Lưu vòng quay'; });
+    };
+    // Chỉ vẽ lại danh sách khách, để không mất số đang nhập dở ở trên
+    function guests() {
+      var left = d.log.filter(function (l) { return !l.done; }).length, k = gq.toLowerCase(), kd = gq.replace(/\D/g, '');
+      el.querySelector('#xaGc').textContent = 'Khách đã quay (' + d.log.length + (left ? ', ' + left + ' chưa trao' : '') + ')';
+      var all = d.log.filter(function (l) { return !k || (l.code + ' ' + l.name).toLowerCase().indexOf(k) >= 0 || (kd.length > 2 && l.phone.replace(/\D/g, '').indexOf(kd) >= 0); }).reverse();
+      list.innerHTML = all.length ? all.slice(0, 100).map(function (l) {
+        return '<div class="xa-g' + (l.done ? ' done' : '') + '" data-code="' + esc(l.code) + '"><b>' + (l.p === 'kk' ? '' : '<span class="xa-star">★</span> ') + esc(l.code) + ' · ' + esc(prize[l.p] ? prize[l.p].short : l.p) + '</b>' +
+          '<small>' + esc(l.name) + ' · ' + esc(l.dob) + '</small><small><a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a> · ' + esc(l.sim) + ' · ' + when(l.at) + '</small>' +
+          '<div class="r"><label><input type="checkbox"' + (l.done ? ' checked' : '') + '>Đã trao quà</label><button type="button">Xoá</button></div></div>';
+      }).join('') + (all.length > 100 ? '<p class="xa-hint">Đang hiện 100 lượt mới nhất. Dùng ô tìm hoặc tải CSV để xem hết.</p>' : '') : '<div class="xa-empty">' + (d.log.length ? 'Không tìm thấy khách nào.' : 'Chưa có lượt quay nào.') + '</div>';
+      [].forEach.call(list.querySelectorAll('.xa-g'), function (it) {
+        var code = it.dataset.code;
+        it.querySelector('input').onchange = function (e) { api('PUT', '/api/admin/vong-quay/khach', { code: code, done: e.target.checked }).then(function (n) { d.log = n.log; guests(); }).catch(function (err) { toast(err.message); guests(); }); };
+        it.querySelector('button').onclick = function () { if (confirm('Xoá lượt quay ' + code + '? Phần quà được trả lại và số điện thoại này quay lại được.')) remove({ code: code }, 'Đã xoá lượt quay'); };
+      });
+    }
+    function remove(body, msg) { api('POST', '/api/admin/vong-quay/xoa', body).then(function (n) { toast(msg); spinView(el, n); }).catch(function (e) { toast(e.message); }); }
+    var q = el.querySelector('input[type=search]'); q.oninput = function () { gq = q.value.trim(); guests(); };
+    el.querySelector('[data-a=wipe]').onclick = function () {
+      if (d.log.length && prompt('Xoá thông tin của ' + d.log.length + ' khách và đếm lại quà từ đầu, không lấy lại được. Gõ XOA để xác nhận:') === 'XOA') remove({ all: true }, 'Đã xoá toàn bộ');
+    };
+    el.querySelector('.xa-add').onclick = function () {
+      var c = function (v) { return '"' + String(v == null ? '' : v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"'; };
+      var rows = [['Mã', 'Giải', 'Quà', 'Họ tên', 'Ngày sinh', 'Điện thoại', 'SIM', 'Thời gian quay', 'Đồng ý thu thập thông tin', 'Đã trao']].concat(d.log.map(function (l) {
+        var p = prize[l.p] || {}; return [l.code, p.lv, p.name, l.name, l.dob, l.phone, l.sim, when(l.at), when(l.agreed), l.done ? 'Có' : 'Chưa']; }));
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(function (x) { return x.map(c).join(','); }).join('\r\n')], { type: 'text/csv' }));
+      a.download = 'vong-quay.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    };
+    guests();
   }
 
   // ---------- Cài đặt ----------

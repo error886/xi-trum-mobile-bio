@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vòng quay may mắn | Xi Trum Mobile</title>
+<meta name="description" content="Quay là có quà tại Xi Trum Mobile: AirPods 4 chống ồn, 100.000₩ tiền mặt, nồi chiên không dầu, nồi cơm điện và voucher mua hàng.">
+<meta property="og:title" content="Vòng quay may mắn – Xi Trum Mobile">
+<meta property="og:description" content="Quay là có quà: AirPods 4 chống ồn, tiền mặt, nồi chiên không dầu, nồi cơm điện và voucher.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xitrummobile.com/vong-quay">
+<meta property="og:image" content="https://xitrummobile.com/assets/og.jpg">
+<meta name="theme-color" content="#00214A">
+<link rel="icon" href="/assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,800;0,900;1,500&display=swap">
+<style>
+:root{color-scheme:light;--navy:#00214A;--navy2:#0A2F66;--deep:#001533;--red:#E41E26;--red2:#FF3B3F;--bg:#F3F6FC;--ink:#0B1B36;--muted:#52627D;--line:#D9E1EF}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #6FA0FF;outline-offset:3px}
+.in{max-width:1180px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+
+/* ---------- màn hình chính ---------- */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:clip;padding-bottom:clamp(90px,13vw,190px);isolation:isolate}
+.dots{position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.13) 1.3px,transparent 1.4px);background-size:20px 20px;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%)}
+.stripe{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(130px,24vw,340px);z-index:-1;display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.brand{font-weight:900;font-size:19px;letter-spacing:.3px;color:#fff;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--red2)}
+.tools{display:flex;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chip svg{width:20px;height:20px}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:40px;align-items:center;grid-template-areas:"t w" "c w";grid-template-rows:1fr 1fr}
+.title{grid-area:t;align-self:end}
+h1{font-weight:900;font-size:clamp(38px,6vw,76px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.act{grid-area:c;align-self:start;padding-top:28px}
+.go{position:relative;overflow:hidden;min-height:68px;padding:0 48px;border-radius:99px;background:var(--red);color:#fff;font-weight:900;font-size:23px;box-shadow:0 7px 0 #9C0F16,0 18px 34px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s}
+.go::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:46px;background:rgba(255,255,255,.35);transform:translateX(-90px) skewX(-20deg);animation:shine 3.2s infinite}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #9C0F16,0 8px 16px rgba(0,0,0,.35)}
+.go:disabled{background:#7d8aa3;box-shadow:0 7px 0 #56627a;cursor:default}.go:disabled::after{display:none}
+@keyframes shine{0%,55%{transform:translateX(-90px) skewX(-20deg)}100%{transform:translateX(420px) skewX(-20deg)}}
+.wheel{grid-area:w;position:relative;width:100%;max-width:600px;margin-inline:auto;aspect-ratio:1}
+.wheel>*{position:absolute}
+.wheel svg{display:block;width:100%;height:100%;overflow:visible}
+.rim,.spin{inset:0}
+.spin{inset:7.2%;will-change:transform}
+.b{animation:blink 1.1s steps(1) infinite}.b.o{animation-delay:-.55s}
+.busy .b{animation-duration:.28s}.busy .b.o{animation-delay:-.14s}
+@keyframes blink{0%{fill:#fff}50%{fill:#FF9DA0}}
+.wheel .pin{width:13%;left:43.5%;top:-7.5%;transform-origin:50% 35%;z-index:3}
+.hub{width:25%;height:25%;left:37.5%;top:37.5%;border-radius:50%;background:#fff;border:clamp(4px,.7vw,7px) solid var(--red);box-shadow:0 0 0 clamp(3px,.5vw,5px) #fff,0 10px 26px rgba(0,21,51,.45);display:grid;place-items:center;padding:0;z-index:2;transition:transform .15s}
+.hub:active{transform:scale(.95)}
+.hub img{width:84%;display:block}.hub b{font-weight:900;color:var(--navy);font-size:clamp(20px,3vw,36px)}
+
+/* ---------- giải thưởng ---------- */
+.prizes{padding-block:12px 64px}
+h2{font-weight:900;font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.01em;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.p{position:relative;border-radius:22px;background:#fff;padding:18px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,33,74,.08)}
+.p svg{width:100%;max-width:170px;aspect-ratio:1;margin:0 auto 8px}
+.p div{flex:1;display:flex;flex-direction:column}
+.p b{font-weight:800;color:var(--red);font-size:15px}
+.p strong{font-weight:800;font-size:18px;line-height:1.3;color:var(--navy)}
+.p small{margin-top:auto;padding-top:8px;font-size:14px;color:var(--muted)}
+.p.g0{grid-column:1/-1;background:var(--navy);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:14px clamp(18px,5vw,64px);overflow:hidden;isolation:isolate}
+.g0::before{content:"";position:absolute;z-index:-1;right:-6%;top:-20%;bottom:-20%;width:52%;background:var(--red);transform:skewX(-18deg);border-left:12px solid #fff}
+.g0 svg{order:2;margin:0 0 0 auto;max-width:260px}.g0 b{display:block;color:#FFB9BB;font-size:18px}.g0 strong{display:block;color:#fff;font-size:clamp(22px,3.6vw,42px);font-weight:900;line-height:1.12}.g0 small{display:block;color:#D3DEF5}
+.p.out svg{opacity:.35}.p.out small{color:var(--red);font-weight:700}.p.g0.out small{color:#fff}
+footer{background:var(--deep);color:#C5D2EC;padding-block:28px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:15px}
+footer a{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+footer span{margin-right:auto}
+
+/* ---------- popup ---------- */
+dialog{border:0;padding:0;background:none;color:var(--ink);margin:auto;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,14,36,.78);animation:fade .25s}
+.card{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:26px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.8)}}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--navy);display:grid;place-items:center;z-index:3}
+.x svg{width:18px}
+.card h2{font-size:27px;padding-right:44px}
+.card p{margin-top:8px;color:var(--muted)}
+label{display:block;font-weight:700;margin-top:16px}
+input{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;font-size:17px;margin-top:6px}
+input:focus{border-color:var(--navy);outline:0}
+.card .err{color:#B8121A;font-weight:700;font-size:14px;margin-top:5px}.err:empty{display:none}
+input[aria-invalid=true]{border-color:var(--red)}
+#nm{text-transform:uppercase}
+fieldset{border:0;padding:0;margin-top:16px}legend{font-weight:700;padding:0}
+.sims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.sims label{margin:0;position:relative}.sims input{position:absolute;inset:0;opacity:0;margin:0;min-height:0;height:100%;cursor:pointer}
+.sims span{display:grid;place-items:center;min-height:48px;border:2px solid var(--line);border-radius:14px;font-size:15px;white-space:nowrap}
+.sims :checked+span{background:var(--navy);border-color:var(--navy);color:#fff}.sims :focus-visible+span{outline:3px solid #6FA0FF;outline-offset:2px}
+.agree{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.45;cursor:pointer;padding-block:4px}
+.agree input{flex:none;width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--red)}
+details{font-size:14px;color:var(--muted);margin-top:6px}summary{cursor:pointer;min-height:32px;font-weight:700;color:var(--navy)}details ul{margin:0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:99px;font-weight:800;font-size:17px;text-decoration:none;background:var(--red);color:#fff;margin-top:12px;padding:0 18px}
+.btn:disabled{opacity:.6}.btn.alt{background:var(--bg);color:var(--navy)}
+.fine{font-size:13.5px}
+ul{padding-left:20px;margin-top:12px}li{margin-top:7px}
+.odds div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.odds b{white-space:nowrap}
+
+/* popup trúng thưởng */
+#win{width:100vw;height:100dvh;overflow:hidden}
+#win[open]{display:grid;place-items:center}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#win .card{padding:0;text-align:center;overflow:hidden auto}
+.show{position:relative;height:clamp(200px,34dvh,270px);background:var(--navy);overflow:hidden;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.big .show{background:var(--red)}
+.rays{position:absolute;width:900px;height:900px;left:calc(50% - 450px);top:calc(50% - 450px);background:repeating-conic-gradient(rgba(255,255,255,.13) 0 10deg,transparent 0 20deg);border-radius:50%;animation:turn 24s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.gift,.prize{position:absolute;width:200px;height:200px;left:calc(50% - 100px);top:calc(50% - 106px)}
+.gift{animation:shake .9s .25s both,gone .35s 1.2s forwards}
+.gift .lid{transform-origin:100px 80px;animation:lid .55s 1.1s cubic-bezier(.3,0,.7,1) forwards}
+.prize{animation:rise .75s 1.2s cubic-bezier(.2,1.7,.4,1) both,bob 3s 2s ease-in-out infinite}
+@keyframes shake{0%{transform:translateY(60px) scale(.5);opacity:0}25%{transform:none;opacity:1}40%,60%,80%{transform:rotate(-7deg)}50%,70%,90%{transform:rotate(7deg)}100%{transform:none}}
+@keyframes lid{to{transform:translate(70px,-150px) rotate(65deg);opacity:0}}
+@keyframes gone{to{transform:translateY(90px) scale(.7);opacity:0}}
+@keyframes rise{from{transform:translateY(60px) scale(.1);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.say{padding:10px 24px 24px;animation:fade .5s 1.35s both}
+.say h2{padding:0;font-size:clamp(25px,7vw,33px);overflow-wrap:anywhere}
+.say .lv{color:var(--red);font-weight:800;margin:0;font-size:18px}
+.code{margin-top:14px;border:2px dashed #A9B8D3;border-radius:16px;padding:10px;background:var(--bg)}
+.code span{display:block;font-size:14px;color:var(--muted)}
+.code b{font-weight:900;font-size:28px;letter-spacing:.06em;color:var(--navy)}
+
+@media(max-width:800px){
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "w" "c";grid-template-rows:auto;text-align:center;row-gap:30px}.wheel{margin-top:clamp(12px,5vw,36px)}
+ .act{padding:0}.wheel{max-width:min(500px,60dvh)}
+ .hero{padding-bottom:clamp(120px,24vw,190px)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:420px){.brand{font-size:16px}.chip{padding:0 13px}.go{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="wh" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#C9D5E8"/></linearGradient>
+  <linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46546E"/><stop offset="1" stop-color="#141D2E"/></linearGradient>
+  <linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4A4E"/><stop offset="1" stop-color="#C2121A"/></linearGradient>
+  <linearGradient id="nt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#EDB23C"/></linearGradient>
+ </defs>
+ <symbol id="nhat" viewBox="0 0 200 200">
+  <ellipse cx="100" cy="186" rx="68" ry="8" fill="#00122C" opacity=".28"/>
+  <image x="10" y="8" width="180" height="180" preserveAspectRatio="xMidYMax meet" href="/assets/vq/nhat.webp"/>
+ </symbol>
+ <symbol id="nhi" viewBox="0 0 200 200">
+  <ellipse cx="100" cy="170" rx="80" ry="8" fill="#00122C" opacity=".25"/>
+  <g id="bill" transform="rotate(-14 100 110)"><rect x="18" y="66" width="164" height="82" rx="7" fill="url(#nt)" stroke="#B57E16" stroke-width="2"/><rect x="27" y="75" width="146" height="64" rx="4" fill="none" stroke="#B57E16" stroke-width="1.5"/><circle cx="132" cy="107" r="24" fill="#FFF0C2" stroke="#B57E16" stroke-width="2"/><path d="m120 98 6 19 6-17 6 17 6-19M116 106h32" stroke="#8A5B06" stroke-width="3.4" fill="none" stroke-linejoin="round"/><text x="35" y="101" font-size="17" font-weight="900" fill="#754B00">50.000</text><path d="M36 114h52M36 123h36" stroke="#B57E16" stroke-width="4"/></g>
+  <use href="#bill" transform="rotate(17 100 180) translate(2 14)"/>
+  <circle cx="156" cy="152" r="26" fill="url(#rd)" stroke="#fff" stroke-width="4"/><text x="156" y="160" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">x2</text>
+ </symbol>
+ <symbol id="ba" viewBox="0 0 200 200">
+  <ellipse cx="100" cy="186" rx="68" ry="8" fill="#00122C" opacity=".28"/>
+  <image x="10" y="8" width="180" height="180" preserveAspectRatio="xMidYMax meet" href="/assets/vq/ba.webp"/>
+ </symbol>
+ <symbol id="tu" viewBox="0 0 200 200">
+  <ellipse cx="100" cy="186" rx="68" ry="8" fill="#00122C" opacity=".28"/>
+  <image x="10" y="8" width="180" height="180" preserveAspectRatio="xMidYMax meet" href="/assets/vq/tu.webp"/>
+ </symbol>
+ <symbol id="kk" viewBox="0 0 200 200">
+  <g transform="rotate(-9 100 100)"><path d="M14 58h172v28a14 14 0 0 0 0 28v28H14v-28a14 14 0 0 0 0-28z" fill="#00122C" opacity=".2" transform="translate(4 9)"/>
+  <path d="M14 58h172v28a14 14 0 0 0 0 28v28H14v-28a14 14 0 0 0 0-28z" fill="url(#rd)"/><path d="M138 66v68" stroke="#fff" stroke-width="3" stroke-dasharray="5 6"/>
+  <text x="80" y="113" text-anchor="middle" font-size="43" font-weight="900" fill="#fff">50K</text><text x="80" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#FFD6D7">VOUCHER</text>
+  <circle cx="160" cy="100" r="13" fill="#fff"/><path d="m154 100 5 5 8-10" stroke="#E41E26" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </symbol>
+ <symbol id="ix" viewBox="0 0 18 18"><path d="m2 2 14 14M16 2 2 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="hero">
+ <div class="dots"></div>
+ <svg class="stripe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 100 0v100H0z" fill="#E41E26"/><path d="M0 80 100 18v82H0z" fill="#fff"/><path d="M0 85 100 23v77H0z" fill="#F3F6FC"/></svg>
+ <div class="in">
+  <div class="bar">
+   <a class="brand" href="/">XI TRUM <span>MOBILE</span></a>
+   <div class="tools">
+    <button class="chip" id="bRules">Thể lệ</button>
+    <button class="chip" id="bSnd" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wav" d="M17 9q2 3 0 6M20 6q4 6 0 12"/></svg></button>
+   </div>
+  </div>
+  <div class="stage">
+   <div class="title"><h1>Vòng quay may mắn</h1></div>
+   <div class="wheel" id="wheel">
+    <div class="rim"><svg viewBox="0 0 1000 1000" id="rim" aria-hidden="true"></svg></div>
+    <div class="spin" id="spin"><svg viewBox="0 0 1000 1000" id="disc" role="img" aria-label="Vòng quay 8 ô: giải nhất, nhì, ba, tư và 4 ô khuyến khích"></svg></div>
+    <button class="hub" id="hub" aria-label="Quay ngay"></button>
+    <svg class="pin" id="pin" viewBox="0 0 100 130" style="height:auto" aria-hidden="true"><path d="M50 128 14 62a42 42 0 1 1 72 0z" fill="#fff"/><path d="M50 112 22 58a33 33 0 1 1 56 0z" fill="#E41E26"/><path d="M50 112 78 58a33 33 0 0 0-28-49z" fill="#B5141B"/><circle cx="50" cy="42" r="13" fill="#fff"/></svg>
+   </div>
+   <div class="act"><button class="go" id="go">Quay ngay</button></div>
+  </div>
+ </div>
+</header>
+
+<main class="prizes in"><h2>Giải thưởng</h2><div class="grid" id="grid"></div></main>
+<footer><div class="in"><span>Xi Trum Mobile, Daejeon</span><a href="tel:{{hotline_tel}}">{{hotline}}</a><a href="https://zalo.me/{{zalo_intl}}" target="_blank" rel="noopener">Zalo Bé Xì Trum</a></div></footer>
+
+<dialog id="join" aria-labelledby="jh"><form class="card" id="form" novalidate>
+ <button type="button" class="x" data-x aria-label="Đóng"><svg viewBox="0 0 18 18"><use href="#ix"/></svg></button>
+ <h2 id="jh">Nhận lượt quay</h2><p>Nhập thông tin để quán trao quà đúng người.</p>
+ <label for="nm">Họ và tên (viết hoa không dấu)</label><input id="nm" autocomplete="name" autocapitalize="characters" spellcheck="false" placeholder="NGUYEN VAN A" maxlength="40" aria-describedby="e-nm"><p class="err" id="e-nm"></p>
+ <label for="dob">Năm tháng ngày sinh</label><input id="dob" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="năm/tháng/ngày" aria-describedby="e-dob"><p class="err" id="e-dob"></p>
+ <label for="ph">Số điện thoại</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="010-xxxx-xxxx" aria-describedby="e-ph"><p class="err" id="e-ph"></p>
+ <fieldset id="sim" aria-describedby="e-sim"><legend>Nhà mạng SIM đang dùng</legend><div class="sims" id="sims"></div></fieldset><p class="err" id="e-sim"></p>
+ <label class="agree" for="ok"><input type="checkbox" id="ok" aria-describedby="e-ok"><span>Tôi đồng ý cho Xi Trum Mobile thu thập và sử dụng thông tin cá nhân.</span></label><p class="err" id="e-ok"></p>
+ <details><summary>Xem chi tiết thu thập thông tin</summary><ul><li>Thông tin thu thập: họ tên, ngày sinh, số điện thoại, nhà mạng.</li><li>Mục đích: xác nhận lượt quay và trao quà.</li><li>Thông tin được lưu trên máy chủ của Xi Trum Mobile, chỉ quán xem được.</li><li>Bạn có quyền không đồng ý, khi đó sẽ không tham gia quay được.</li></ul></details>
+ <p class="err" id="e-all" role="alert"></p>
+ <button class="btn" id="send">Bắt đầu quay</button>
+</form></dialog>
+
+<dialog id="rules" aria-labelledby="rh"><div class="card">
+ <button class="x" data-x aria-label="Đóng"><svg viewBox="0 0 18 18"><use href="#ix"/></svg></button>
+ <h2 id="rh">Thể lệ</h2>
+ <ul><li>Mỗi số điện thoại được quay 1 lượt.</li><li>Sau khi quay, bạn nhận một mã quà tặng. Chụp màn hình hoặc sao chép mã.</li><li>Đưa mã và số điện thoại đã đăng ký cho nhân viên để nhận quà.</li><li>Giải nào hết quà sẽ không còn được quay trúng.</li></ul>
+</div></dialog>
+
+<dialog id="win" aria-labelledby="wn"><div class="card" id="wc">
+ <button class="x" data-x aria-label="Đóng"><svg viewBox="0 0 18 18"><use href="#ix"/></svg></button>
+ <div class="show"><div class="rays"></div>
+  <svg class="prize" viewBox="0 0 200 200" aria-hidden="true"><use id="wi"/></svg>
+  <svg class="gift" viewBox="0 0 200 200" aria-hidden="true"><path d="M42 86h116v84q0 10-10 10H52q-10 0-10-10z" fill="url(#wh)"/><path d="M88 86h24v94H88z" fill="#0A2F66"/><g class="lid"><rect x="32" y="62" width="136" height="30" rx="7" fill="#fff" stroke="#C9D5E8" stroke-width="2"/><path d="M88 62h24v30H88z" fill="#0A2F66"/><path d="M100 62Q62 60 64 38t36 24q34-46 36-24t-36 24z" fill="none" stroke="#0A2F66" stroke-width="10" stroke-linejoin="round"/></g></svg>
+ </div>
+ <div class="say"><p class="lv" id="wl"></p><h2 id="wn"></h2><p id="wt"></p>
+  <div class="code"><span>Mã nhận quà</span><b id="wcode"></b></div>
+  <a class="btn" id="zalo" target="_blank" rel="noopener">Sao chép mã và mở Zalo</a>
+  <button class="btn alt" data-x>Xong</button>
+ </div></div><canvas id="fx"></canvas></dialog>
+
+<script>
+{
+/* Tỉ lệ, số lượng quà và danh sách khách nằm trên máy chủ, chỉnh trong trang quản trị (#eeaa, mục Vòng quay) */
+let V={{vq_json}};
+const ZALO='https://zalo.me/{{zalo_intl}}',SIMS=['SKT','KT','LG','SKT알뜰폰','KT알뜰폰','LG알뜰폰'];
+const SLICES=['nhat','kk','tu','kk','nhi','kk','ba','kk'];
+const LOOK={nhat:['#E41E26','#fff'],nhi:['#E41E26','#fff'],ba:['#0A2F66','#fff'],tu:['#0A2F66','#fff'],kk:['#fff','#00214A']};
+
+const $=i=>document.getElementById(i),KEY='xt_vq_mute',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={mute:false};
+try{S.mute=localStorage.getItem(KEY)==='1'}catch(e){}
+/* họ tên: viết hoa, bỏ dấu, gộp khoảng trắng */
+const plain=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'D').normalize('NFC').toUpperCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+const save=()=>{try{localStorage.setItem(KEY,S.mute?'1':'0')}catch(e){}};
+
+/* ---------- vẽ vòng quay ---------- */
+const N=SLICES.length,A=360/N,pt=(r,d)=>{const a=(d-90)*Math.PI/180;return (500+r*Math.cos(a)).toFixed(1)+' '+(500+r*Math.sin(a)).toFixed(1)};
+$('disc').innerHTML=SLICES.map((id,i)=>{const p=V.prizes.find(x=>x.id===id),[f,t]=LOOK[id];
+ return `<path d="M500 500L${pt(500,i*A-A/2)}A500 500 0 0 1 ${pt(500,i*A+A/2)}z" fill="${f}" stroke="#00214A" stroke-width="5"/><g transform="rotate(${i*A} 500 500)" text-anchor="middle" fill="${t}"><text x="500" y="68" font-size="33" font-weight="700">${id==='kk'?'Khuyến khích':p.lv}</text><text x="500" y="116" font-size="46" font-weight="900">${p.short}</text>${id==='ba'||id==='tu'?`<circle cx="500" cy="214" r="84" fill="#fff"/><use href="#${id}" x="434" y="146" width="132" height="132"/>`:`<use href="#${id}" x="421" y="130" width="158" height="158"/>`}</g>`}).join('')+'<circle cx="500" cy="500" r="497" fill="none" stroke="#00214A" stroke-opacity=".28" stroke-width="16"/>';
+$('rim').innerHTML='<circle cx="500" cy="522" r="500" fill="#001533" opacity=".45"/><circle cx="500" cy="500" r="500" fill="#fff"/><circle cx="500" cy="500" r="488" fill="#E41E26"/><path d="M155 845A488 488 0 0 0 845 155L805 195A432 432 0 0 1 195 805z" fill="#B5141B"/><circle cx="500" cy="500" r="436" fill="#fff"/>'+Array.from({length:24},(_,i)=>{const [x,y]=pt(462,i*15+7.5).split(' ');return `<circle class="b${i%2?' o':''}" cx="${x}" cy="${y}" r="10" fill="#fff"/>`}).join('');
+const im=new Image;im.alt='';im.onerror=()=>{$('hub').innerHTML='<b>XT</b>'};im.src='/assets/logo.webp';$('hub').append(im);
+
+function paint(){
+ $('grid').innerHTML=V.prizes.map((p,i)=>`<article class="p g${i}${p.left===0?' out':''}"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#${p.id}"/></svg><div><b>${p.lv}</b><strong>${esc(p.name)}</strong>${p.left===null?'':`<small>${p.left?'Còn '+p.left+' phần':'Đã hết quà'}</small>`}</div></article>`).join('');
+ $('go').disabled=busy||!V.open;$('go').textContent=busy?'Đang quay…':V.open?'Quay ngay':V.on?'Đã hết quà':'Tạm đóng';
+}
+
+/* ---------- âm thanh ---------- */
+let ac;const snd=(f,at=0,len=.05,type='triangle',v=.12)=>{if(S.mute||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)};
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext);ac.resume()}catch(e){}};
+const fanfare=big=>(big?[523,659,784,1047,784,1047,1319]:[523,659,784,1047]).forEach((f,i)=>{snd(f,i*.13,.4,'triangle',.16);snd(f/2,i*.13,.4,'sine',.12)});
+const mute=()=>{$('wav').style.display=S.mute?'none':'';$('bSnd').setAttribute('aria-pressed',!S.mute)};
+$('bSnd').onclick=()=>{S.mute=!S.mute;save();mute();wake();snd(880,0,.15)};mute();
+
+/* ---------- chuyển động ---------- */
+let ang=0,kick=0,run=null,busy=false,last=0;
+const cell=a=>Math.floor((a+A/2)/A);
+function frame(t){
+ const dt=Math.min(.05,(t-last)/1000||0);last=t;const old=ang;
+ if(run){
+  if(run.t0==null)run.t0=t;const s=(t-run.t0)/1000;
+  if(s<run.wind)ang=run.from-14*Math.sin(s/run.wind*Math.PI/2);
+  else{const k=Math.min(1,(s-run.wind)/run.dur);ang=run.from-14+(run.to-run.from+14)*(1-(1-k)**4);if(k===1){ang=run.to;const d=run.done;run=null;d()}}
+  if(cell(ang)!==cell(old)&&ang>old){kick=-24;snd(1500,0,.03,'square',.05)}
+ }else if(!busy&&!calm&&!document.querySelector('dialog[open]'))ang+=dt*5;
+ kick*=Math.exp(-dt*13);
+ $('spin').style.transform=`rotate(${ang}deg)`;$('pin').style.transform=`rotate(${kick}deg)`;
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* Máy chủ đã bốc và lưu kết quả, vòng quay chỉ dừng đúng ô */
+function spin(d){
+ const win=d.view.prizes.find(p=>p.id===d.prize),done=()=>{V=d.view;busy=false;$('wheel').classList.remove('busy');paint();celebrate(win,d)};
+ if(d.again)return done();
+ const c=SLICES.map((s,i)=>s===win.id?i:-1).filter(i=>i>=0),i=c[Math.floor(Math.random()*c.length)];
+ const goal=-i*A+(Math.random()-.5)*A*.7,to=ang+(calm?0:360*7)+(((goal-ang)%360)+360)%360;
+ busy=true;$('wheel').classList.add('busy');$('go').disabled=true;$('go').textContent='Đang quay…';
+ if(innerWidth<=800)$('wheel').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+ run={from:ang,to,wind:calm?0:.45,dur:calm?.8:6.8,done:()=>setTimeout(done,650)};
+}
+
+/* ---------- popup trúng thưởng + pháo giấy ---------- */
+let bits=[],fxOn=false,timers=[];
+function celebrate(p,rec){
+ const big=p.id!=='kk';
+ $('wc').classList.toggle('big',big);$('wi').setAttribute('href','#'+p.id);
+ $('wl').textContent=p.lv;$('wn').textContent=p.name;$('wt').textContent=rec.again?`${rec.name}, bạn đã quay rồi. Đây là mã quà của bạn.`:`Chúc mừng ${rec.name}!`;$('wcode').textContent=rec.code;
+ $('zalo').href=ZALO;$('zalo').onclick=()=>{navigator.clipboard?.writeText(`Mình là ${rec.name} (${rec.phone}), trúng ${p.lv}: ${p.name}. Mã nhận quà: ${rec.code}`).catch(()=>{})};
+ $('win').showModal();$('wc').scrollTop=0;
+ [0,.12,.24,.36].forEach(d=>snd(180+d*300,.55+d,.08,'square',.05));
+ timers=[setTimeout(()=>{fanfare(big);burst(big?130:70,.5,.4)},calm?0:1200)];
+ if(big&&!calm)[1700,2300,3000,3800].forEach((d,i)=>timers.push(setTimeout(()=>burst(70,i%2?.85:.15,.3),d)));
+}
+function burst(n,x,y){
+ if(calm)return;const c=$('fx'),W=c.width=innerWidth,H=c.height=innerHeight,col=['#E41E26','#fff','#1E50E6','#FF3B3F','#BFD2FF'];
+ for(let i=0;i<n;i++){const a=Math.random()*6.28,v=200+Math.random()*620;bits.push({x:W*x,y:H*y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-260,r:Math.random()*6,s:Math.random()*10-5,w:6+Math.random()*8,c:col[i%5],l:2.4+Math.random()*1.4})}
+ if(!fxOn){fxOn=true;let t0=performance.now();const g=c.getContext('2d');requestAnimationFrame(function f(t){const d=Math.min(.04,Math.max(0,(t-t0)/1000));t0=t;g.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(b=>(b.l-=d)>0&&b.y<c.height+30);
+  for(const b of bits){b.vx*=1-1.6*d;b.vy=b.vy*(1-1.6*d)+620*d;b.x+=b.vx*d;b.y+=b.vy*d;b.r+=b.s*d;g.save();g.translate(b.x,b.y);g.rotate(b.r);g.scale(1,Math.cos(b.r*2.3));g.globalAlpha=Math.min(1,b.l*2);g.fillStyle=b.c;g.fillRect(-b.w/2,-b.w/3,b.w,b.w*.66);g.restore()}
+  if(bits.length)requestAnimationFrame(f);else fxOn=false})}
+}
+$('win').addEventListener('close',()=>{timers.forEach(clearTimeout);bits=[]});
+
+/* ---------- đăng ký lượt quay ---------- */
+$('sims').innerHTML=SIMS.map((c,i)=>`<label><input type="radio" name="sim" id="sim${i}" value="${c}"><span>${c}</span></label>`).join('');
+const F=['nm','dob','ph','sim','ok'];
+const flag=(id,m)=>{$('e-'+id).textContent=m;if(id!=='sim')$(id).setAttribute('aria-invalid',!!m);return !m};
+const fmtPhone=v=>{let d=v.replace(/\D/g,'').replace(/^(00)?82(?=1)/,'0').slice(0,11);return [d.slice(0,3),d.slice(3,7),d.slice(7)].filter(Boolean).join('-')};
+const fmtDob=v=>{const p=v.split(/\D+/).filter(Boolean);if(p.length===3&&p[0].length===4&&/\D\d{1,2}\D\d{2}$/.test(v))return p[0]+'/'+p[1].padStart(2,0)+'/'+p[2];const d=v.replace(/\D/g,'').slice(0,8);return [d.slice(0,4),d.slice(4,6),d.slice(6)].filter(Boolean).join('/')};
+/* tự chèn dấu, giữ nguyên vị trí con trỏ khi sửa ở giữa */
+const mask=(id,f)=>$(id).addEventListener('input',()=>{const e=$(id),end=e.selectionStart===e.value.length,n=e.value.slice(0,e.selectionStart).replace(/\D/g,'').length;e.value=f(e.value);if(!end){let i=0,k=0;while(i<e.value.length&&k<n)if(/\d/.test(e.value[i++]))k++;e.setSelectionRange(i,i)}});
+mask('ph',fmtPhone);mask('dob',fmtDob);
+const check={
+ nm:()=>{const v=plain($('nm').value);return !v?'Bạn chưa nhập họ tên.':/^[A-Z][A-Z .'-]*$/.test(v)?'':'Họ tên chỉ gồm chữ cái không dấu, ví dụ NGUYEN VAN A.'},
+ dob:()=>{const v=$('dob').value;if(!v)return 'Bạn chưa nhập ngày sinh.';const m=/^(\d{4})\/(\d\d)\/(\d\d)$/.exec(v);if(!m)return 'Nhập đủ năm/tháng/ngày, ví dụ 1998/08/25.';const t=new Date(+m[1],m[2]-1,+m[3]);return t.getDate()===+m[3]&&t.getMonth()===m[2]-1&&+m[1]>=1900&&t<=new Date?'':'Ngày sinh không hợp lệ.'},
+ ph:()=>{const v=$('ph').value;if(!v)return 'Bạn chưa nhập số điện thoại.';if(!/^010-\d{4}-\d{4}$/.test(v))return 'Số điện thoại phải đúng dạng 010-xxxx-xxxx.';return ''},
+ sim:()=>$('form').elements.sim.value?'':'Bạn chưa chọn nhà mạng.',
+ ok:()=>$('ok').checked?'':'Bạn cần đồng ý để tham gia quay.'};
+/* bỏ dấu khi rời ô chứ không phải lúc đang gõ, để không làm rối bộ gõ tiếng Việt */
+$('nm').addEventListener('blur',()=>{$('nm').value=plain($('nm').value)});
+/* báo lỗi khi rời ô, xóa lỗi ngay khi đã nhập đúng */
+for(const id of ['nm','dob','ph'])$(id).addEventListener('blur',()=>{if($(id).value)flag(id,check[id]())});
+$('form').addEventListener('input',e=>{const id=e.target.name||e.target.id;if($('e-'+id)?.textContent)flag(id,check[id]())});
+const ask=()=>{if(busy||$('go').disabled)return;wake();$('form').reset();F.forEach(i=>flag(i,''));$('e-all').textContent='';$('join').showModal();$('form').scrollTop=0;$('nm').focus()};
+$('go').onclick=$('hub').onclick=ask;
+$('bRules').onclick=()=>$('rules').showModal();
+const goTo=i=>(i==='sim'?$('sim0'):$(i)).focus();
+let sending=false;
+$('form').onsubmit=e=>{e.preventDefault();if(sending)return;
+ const bad=F.filter(i=>!flag(i,check[i]()));$('e-all').textContent='';
+ if(bad.length)return goTo(bad[0]);
+ const btn=$('send'),end=()=>{sending=false;btn.disabled=false;btn.textContent='Bắt đầu quay'};
+ sending=true;btn.disabled=true;btn.textContent='Đang gửi…';
+ fetch('/api/vong-quay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:plain($('nm').value),dob:$('dob').value,phone:$('ph').value,sim:$('form').elements.sim.value,agree:$('ok').checked})})
+  .then(r=>r.json().catch(()=>({})).then(d=>{
+   end();
+   if(r.ok){$('join').close();return spin(d)}
+   if(d.field&&F.includes(d.field)){flag(d.field,d.error);return goTo(d.field)}
+   $('e-all').textContent=d.error||'Có lỗi xảy ra. Bạn thử lại nhé.'}))
+  .catch(()=>{end();$('e-all').textContent='Mất kết nối. Bạn bấm lại lần nữa, lượt quay vẫn được giữ.'})};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(const i of ['join','rules'])$(i).addEventListener('mousedown',e=>{if(e.target===$(i))$(i).close()});
+
+paint();
+}
+</script>
+</body>
+</html>

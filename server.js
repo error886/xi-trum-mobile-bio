@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const VQ = require('./lib/vongquay');
 
 // ---- .env cục bộ (chỉ để chạy thử trên máy) ----
 try {
@@ -29,6 +30,7 @@ const DATA = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const UPLOADS = path.join(DATA, 'uploads');
 const SITE_FILE = path.join(DATA, 'site.json');
 const STATS_FILE = path.join(DATA, 'stats.json');
+const VQ_FILE = path.join(DATA, 'vongquay.json');
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ART = fs.readFileSync(path.join(__dirname, 'lib', 'art.js'), 'utf8');
@@ -46,6 +48,19 @@ function writeJSON(f, obj) {
 }
 let site = readJSON(SITE_FILE, null);
 if (!site) { site = readJSON(path.join(__dirname, 'seed', 'site.json'), { rev: 1, settings: {}, products: [] }); writeJSON(SITE_FILE, site); }
+
+// ---- Vòng quay may mắn ----
+let vq = VQ.fresh();
+if (fs.existsSync(VQ_FILE)) vq = JSON.parse(fs.readFileSync(VQ_FILE, 'utf8')); // file hỏng thì dừng hẳn, không ghi đè mất danh sách khách
+const vqAdmin = () => ({ rev: vq.rev, on: vq.on, prizes: VQ.status(vq), log: vq.log });
+// Ghi file xong mới đổi dữ liệu đang chạy, để lỗi ổ đĩa không làm lệch số quà
+function vqSave(next) { writeJSON(VQ_FILE, next); vq = next; }
+const VQ_MAX = 40, vqHits = new Map(); // tối đa 40 lần gửi mỗi giờ từ một mạng (khách ở quán dùng chung WiFi)
+function vqLimited(ip) {
+  const now = Date.now(); let h = vqHits.get(ip);
+  if (!h || now > h.until) { if (vqHits.size > 5000) vqHits.clear(); h = { n: 0, until: now + 3600e3 }; vqHits.set(ip, h); }
+  return ++h.n > VQ_MAX;
+}
 
 let SECRET;
 const secretFile = path.join(DATA, '.secret');
@@ -100,11 +115,25 @@ function promosHtml() {
   return (site.settings.promos || []).filter(Boolean).map(p =>
     '<li>' + CK + '<span>' + esc(p).replace(/\*(.+?)\*/g, '<em>$1</em>') + '</span></li>').join('\n      ');
 }
+// Nút vòng quay trên trang chính, chỉ hiện khi đang mở
+function vqCta() {
+  if (!VQ.publicView(vq).open) return '';
+  return '<a class="cta primary vq" href="/vong-quay">' +
+    '<span class="badge">Đang diễn ra</span>' +
+    '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S7 8 7 5.2 11 3 12 8zM12 8s5 0 5-2.8S13 3 12 8z"/></svg></span>' +
+    '<span class="txt"><b>Vòng quay may mắn</b><small>Quay là có quà · bấm để chơi</small></span>' +
+    '<span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>';
+}
+const RAW = {
+  promos_html: promosHtml,
+  vq_cta: vqCta,
+  vq_json: () => JSON.stringify(VQ.publicView(vq)).replace(/</g, '\\u003c'),
+};
 const tplCache = {};
 function render(file) {
   const tpl = tplCache[file] || (tplCache[file] = fs.readFileSync(path.join(PUB, file), 'utf8'));
   const v = vars();
-  return tpl.replace(/\{\{([a-z0-9_]+)\}\}/g, (m, k) => (k === 'promos_html' ? promosHtml() : (k in v ? esc(v[k]) : m)));
+  return tpl.replace(/\{\{([a-z0-9_]+)\}\}/g, (m, k) => (RAW[k] ? RAW[k]() : (k in v ? esc(v[k]) : m)));
 }
 function productsJs() {
   const v = vars();
@@ -210,12 +239,23 @@ async function handle(req, res) {
 
   if (p === '/' || p === '/index.html') return send(req, res, 200, render('index.html'), TYPES['.html'], { 'Cache-Control': 'no-cache' });
   if (p === '/catalog.html' || p === '/catalog') return send(req, res, 200, render('catalog.html'), TYPES['.html'], { 'Cache-Control': 'no-cache' });
+  if (p === '/vong-quay' || p === '/vong-quay.html') return send(req, res, 200, render('vong-quay.html'), TYPES['.html'], { 'Cache-Control': 'no-cache' });
   if (p === '/products.js') return send(req, res, 200, productsJs(), TYPES['.js'], { 'Cache-Control': 'no-cache' });
   if (p === '/healthz') return send(req, res, 200, 'ok');
 
   if (p === '/api/hit' && req.method === 'POST') {
     try { const b = await bodyJSON(req, 2000); hit(b.p === 'catalog' ? 'catalog' : 'home', ip, req.headers['user-agent']); } catch (e) {}
     res.writeHead(204); return res.end();
+  }
+  if (p === '/api/vong-quay' && req.method === 'POST') {
+    if (vqLimited(ip)) return json(req, res, 429, { error: 'Mạng này gửi quá nhiều lượt. Bạn thử lại sau nhé.' });
+    const b = await bodyJSON(req, 4000);
+    try {
+      const next = Object.assign({}, vq, { log: vq.log.slice() });
+      const { rec, again } = VQ.draw(next, VQ.cleanGuest(b || {}, kstDay()));
+      if (!again) vqSave(next);
+      return json(req, res, 200, { prize: rec.p, code: rec.code, name: rec.name, phone: rec.phone, again, view: VQ.publicView(vq) });
+    } catch (e) { if (!(e.code >= 400)) throw e; return json(req, res, e.code, { error: e.message, field: e.field }); }
   }
   if (p === '/api/login' && req.method === 'POST') {
     if (!ADMIN_PASSWORD) return json(req, res, 503, { error: 'Chưa cài mật khẩu quản trị (ADMIN_PASSWORD) trên máy chủ.' });
@@ -244,6 +284,24 @@ async function handle(req, res) {
       if (b.rev !== site.rev) return json(req, res, 409, { error: 'Dữ liệu vừa được sửa ở nơi khác. Tải lại để xem bản mới nhất.', site });
       site.settings = cleanSettings(b.settings || {});
       save(); return json(req, res, 200, site);
+    }
+    if (r === 'vong-quay' && req.method === 'GET') return json(req, res, 200, vqAdmin());
+    if (r === 'vong-quay' && req.method === 'PUT') {
+      const b = await bodyJSON(req, 1e4);
+      if (b.rev !== vq.rev) return json(req, res, 409, { error: 'Cài đặt vừa được sửa ở nơi khác. Tải lại để xem bản mới nhất.' });
+      vqSave(Object.assign({}, vq, VQ.cleanConfig(b), { rev: vq.rev + 1 })); return json(req, res, 200, vqAdmin());
+    }
+    if (r === 'vong-quay/khach' && req.method === 'PUT') { // đánh dấu đã trao quà
+      const b = await bodyJSON(req, 1000);
+      if (!vq.log.some(l => l.code === b.code)) return json(req, res, 404, { error: 'Không tìm thấy mã này' });
+      vqSave(Object.assign({}, vq, { log: vq.log.map(l => (l.code === b.code ? Object.assign({}, l, { done: !!b.done }) : l)) })); return json(req, res, 200, vqAdmin());
+    }
+    if (r === 'vong-quay/xoa' && req.method === 'POST') { // xoá một lượt (code) hoặc tất cả (all)
+      const b = await bodyJSON(req, 1000);
+      if (b.all !== true && !vq.log.some(l => l.code === b.code)) return json(req, res, 404, { error: 'Không tìm thấy mã này' });
+      vqSave(Object.assign({}, vq, { log: b.all === true ? [] : vq.log.filter(l => l.code !== b.code) }));
+      try { fs.rmSync(VQ_FILE + '.bak', { force: true }); } catch (e) {} // đã xoá thông tin khách thì không giữ bản sao
+      return json(req, res, 200, vqAdmin());
     }
     if (r === 'upload' && req.method === 'POST') {
       const buf = await readBody(req, 6e6);
